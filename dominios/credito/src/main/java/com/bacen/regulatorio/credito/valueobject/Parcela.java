@@ -22,7 +22,9 @@ public record Parcela(
         BigDecimal valorSeguro
 ) {
     public Parcela {
-        if (numero <= 0) throw new IllegalArgumentException("Numero da parcela deve ser positivo");
+        if (numero <= 0) {
+            throw new IllegalArgumentException("Numero da parcela deve ser positivo");
+        }
         if (valor == null || valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Valor da parcela deve ser positivo");
         }

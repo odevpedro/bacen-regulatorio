@@ -104,17 +104,25 @@ public final class QrCodePayloadValidator {
      * Retorna o template TLV completo da seção que contém o GUI do BCB.
      */
     public static Optional<String> extrairSecaoPix(String payload) {
-        if (payload == null || payload.isEmpty()) return Optional.empty();
+        if (payload == null || payload.isEmpty()) {
+            return Optional.empty();
+        }
 
         int pos = 0;
         while (pos < payload.length()) {
-            if (pos + 2 > payload.length()) break;
+            if (pos + 2 > payload.length()) {
+                break;
+            }
             int tagNum = Integer.parseInt(payload.substring(pos, pos + 2));
             pos += 2;
-            if (pos + 2 > payload.length()) break;
+            if (pos + 2 > payload.length()) {
+                break;
+            }
             int length = Integer.parseInt(payload.substring(pos, pos + 2));
             pos += 2;
-            if (pos + length > payload.length()) break;
+            if (pos + length > payload.length()) {
+                break;
+            }
             String value = payload.substring(pos, pos + length);
             pos += length;
 

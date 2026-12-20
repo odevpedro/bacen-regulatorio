@@ -24,7 +24,9 @@ public record ChavePix(TipoChavePix tipo, String valor) {
     /** Cria uma ChavePix detectando automaticamente o tipo. */
     public static ChavePix of(String valor) {
         TipoChavePix tipo = ChavePixValidator.detectarTipo(valor);
-        if (tipo == null) throw new IllegalArgumentException("Formato de chave Pix não reconhecido: " + valor);
+        if (tipo == null) {
+            throw new IllegalArgumentException("Formato de chave Pix não reconhecido: " + valor);
+        }
         return new ChavePix(tipo, valor);
     }
 }

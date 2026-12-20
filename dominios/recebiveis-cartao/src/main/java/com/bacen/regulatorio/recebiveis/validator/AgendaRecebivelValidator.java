@@ -30,7 +30,9 @@ public final class AgendaRecebivelValidator {
      * Valida que as datas da agenda estao em ordem cronologica.
      */
     public static Optional<String> validarOrdemCronologica(AgendaRecebivel agenda) {
-        if (agenda.entradas().size() <= 1) return Optional.empty();
+        if (agenda.entradas().size() <= 1) {
+            return Optional.empty();
+        }
         for (int i = 1; i < agenda.entradas().size(); i++) {
             if (agenda.entradas().get(i).data().isBefore(agenda.entradas().get(i - 1).data())) {
                 return Optional.of("Datas da agenda fora de ordem cronologica");
@@ -48,7 +50,9 @@ public final class AgendaRecebivelValidator {
                 .map(AgendaRecebivel.EntradaAgenda::data)
                 .max(LocalDate::compareTo)
                 .orElse(null);
-        if (ultimaData == null) return Optional.empty();
+        if (ultimaData == null) {
+            return Optional.empty();
+        }
         if (dataOperacao.isAfter(ultimaData)) {
             return Optional.of("Data da operacao " + dataOperacao
                     + " posterior a ultima liquidacao prevista " + ultimaData);
