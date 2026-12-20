@@ -34,7 +34,9 @@ public final class RecebivelValidator {
      * @param saldoDisponivel saldo atual da unidade de recebível
      */
     public static Optional<MotivoRecusa> validarSaldo(BigDecimal valorGarantia, BigDecimal saldoDisponivel) {
-        if (valorGarantia == null || saldoDisponivel == null) return Optional.of(MotivoRecusa.ERRO_INTERNO);
+        if (valorGarantia == null || saldoDisponivel == null) {
+            return Optional.of(MotivoRecusa.ERRO_INTERNO);
+        }
         return valorGarantia.compareTo(saldoDisponivel) > 0
                 ? Optional.of(MotivoRecusa.SALDO_INSUFICIENTE)
                 : Optional.empty();
@@ -57,7 +59,9 @@ public final class RecebivelValidator {
      */
     public static Optional<MotivoRecusa> validarCpfCnpj(String... valores) {
         for (String v : valores) {
-            if (!CpfCnpjValidator.isValid(v)) return Optional.of(MotivoRecusa.CPF_CNPJ_INVALIDO);
+            if (!CpfCnpjValidator.isValid(v)) {
+                return Optional.of(MotivoRecusa.CPF_CNPJ_INVALIDO);
+            }
         }
         return Optional.empty();
     }

@@ -2,7 +2,7 @@
 
 > Implementacoes minimas e validacao de regras regulatorias do Banco Central do Brasil por dominio normativo.
 
-[![CI](https://github.com/odevpedro/bacen_regulatorio/actions/workflows/maven.yml/badge.svg)](https://github.com/odevpedro/bacen_regulatorio/actions)
+[![CI](https://github.com/odevpedro/bacen-regulatorio/actions/workflows/maven.yml/badge.svg)](https://github.com/odevpedro/bacen-regulatorio/actions)
 
 ---
 
@@ -134,7 +134,7 @@ Monitoramento de operacoes atipicas, perfil de risco KYC, deteccao de fracioname
 </dependency>
 ```
 
-Repositorio: `https://maven.pkg.github.com/odevpedro/bacen_regulatorio`
+Repositorio: `https://maven.pkg.github.com/odevpedro/bacen-regulatorio`
 
 ### Uso na pratica
 

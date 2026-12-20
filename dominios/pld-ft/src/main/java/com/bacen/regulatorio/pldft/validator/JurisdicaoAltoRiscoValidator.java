@@ -55,7 +55,9 @@ public final class JurisdicaoAltoRiscoValidator {
      * Avalia o risco de uma operacao envolvendo determinada jurisdicao.
      */
     public static Optional<String> avaliarJurisdicao(String pais) {
-        if (pais == null) return Optional.empty();
+        if (pais == null) {
+            return Optional.empty();
+        }
         String paisUpper = pais.toUpperCase();
         if (JURISDICOES_ALTO_RISCO.contains(paisUpper)) {
             return Optional.of("Jurisdicao de alto risco GAFI: " + pais

@@ -33,7 +33,9 @@ public final class LimitePixValidator {
      * @param limiteNoturno limite personalizado do usuário (ou padrão)
      */
     public static boolean isValorPermitido(BigDecimal valor, LocalTime horario, BigDecimal limiteNoturno) {
-        if (!isPeriodoNoturno(horario)) return true;
+        if (!isPeriodoNoturno(horario)) {
+            return true;
+        }
         BigDecimal limite = limiteNoturno != null ? limiteNoturno : LIMITE_NOTURNO_PADRAO;
         return valor.compareTo(limite) <= 0;
     }

@@ -28,7 +28,9 @@ public final class ChavePixValidator {
     private ChavePixValidator() {}
 
     public static boolean isValid(String valor, TipoChavePix tipo) {
-        if (valor == null || tipo == null) return false;
+        if (valor == null || tipo == null) {
+            return false;
+        }
         return switch (tipo) {
             case CPF -> CpfCnpjValidator.isValidCpf(valor.replaceAll("[^0-9]", ""));
             case CNPJ -> CpfCnpjValidator.isValidCnpj(valor.replaceAll("[^0-9]", ""));
@@ -40,13 +42,25 @@ public final class ChavePixValidator {
 
     /** Detecta o tipo da chave automaticamente pelo formato. */
     public static TipoChavePix detectarTipo(String valor) {
-        if (valor == null) return null;
+        if (valor == null) {
+            return null;
+        }
         String digits = valor.replaceAll("[^0-9]", "");
-        if (digits.length() == 11 && !valor.startsWith("+") && CpfCnpjValidator.isValidCpf(digits)) return TipoChavePix.CPF;
-        if (digits.length() == 14 && CpfCnpjValidator.isValidCnpj(digits)) return TipoChavePix.CNPJ;
-        if (valor.startsWith("+55") && TELEFONE.matcher(valor).matches()) return TipoChavePix.TELEFONE;
-        if (EVP.matcher(valor).matches()) return TipoChavePix.EVP;
-        if (EMAIL.matcher(valor).matches()) return TipoChavePix.EMAIL;
+        if (digits.length() == 11 && !valor.startsWith("+") && CpfCnpjValidator.isValidCpf(digits)) {
+            return TipoChavePix.CPF;
+        }
+        if (digits.length() == 14 && CpfCnpjValidator.isValidCnpj(digits)) {
+            return TipoChavePix.CNPJ;
+        }
+        if (valor.startsWith("+55") && TELEFONE.matcher(valor).matches()) {
+            return TipoChavePix.TELEFONE;
+        }
+        if (EVP.matcher(valor).matches()) {
+            return TipoChavePix.EVP;
+        }
+        if (EMAIL.matcher(valor).matches()) {
+            return TipoChavePix.EMAIL;
+        }
         return null;
     }
 

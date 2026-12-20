@@ -55,7 +55,9 @@ public final class OperacaoAtipicaValidator {
         if (valor == null || nivelRisco == null || limiteEsperado == null) {
             return false;
         }
-        if (nivelRisco == NivelRiscoCliente.REFORCADO) return false; // já está em reforçado
+        if (nivelRisco == NivelRiscoCliente.REFORCADO) {
+            return false;
+        }
         return valor.compareTo(limiteEsperado) > 0;
     }
 
