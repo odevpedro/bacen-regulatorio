@@ -4,7 +4,6 @@ import com.bacen.regulatorio.commons.validator.CpfCnpjValidator;
 import com.bacen.regulatorio.pldft.enums.NivelRiscoCliente;
 import com.bacen.regulatorio.pldft.valueobject.PerfilRiscoCliente;
 
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
